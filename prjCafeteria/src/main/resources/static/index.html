@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Cafeteria - Fazer Pedido</title>
+    <style>
+        :root {
+            --brown-dark: rgb(64, 0, 0);
+            --brown-medium: rgb(134, 69, 60);
+            --butter-yellow: rgb(253, 238, 187);
+            --butter-accent: rgb(247, 238, 134);
+            --white: #ffffff;
+        }
+
+        body { font-family: 'Segoe UI', sans-serif; background-color: var(--butter-yellow); color: #3e2723; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; }
+        
+        header { background: var(--brown-dark); color: var(--butter-accent); padding: 20px; text-align: center; border-radius: 10px; margin-bottom: 20px; }
+
+        .card { background: var(--white); padding: 30px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); border-top: 8px solid var(--brown-medium); }
+
+        .step { display: none; }
+        .step.active { display: block; }
+        
+        .step-indicator { display: flex; justify-content: space-around; margin-bottom: 30px; font-weight: bold; color: var(--brown-medium); }
+        .step-indicator div { padding: 10px; border-bottom: 3px solid #ddd; width: 100%; text-align: center; }
+        .step-indicator .active-line { border-bottom: 3px solid var(--brown-dark); color: var(--brown-dark); }
+
+        h2 { color: var(--brown-dark); margin-top: 0; }
+        label { display: block; font-weight: bold; margin: 15px 0 5px; }
+        input { width: 100%; padding: 12px; border: 1px solid #d7ccc8; border-radius: 6px; box-sizing: border-box; background: #fffaf0; }
+
+        .btn-container { display: flex; gap: 10px; margin-top: 25px; }
+        button { flex: 1; padding: 15px; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; transition: 0.3s; }
+        .btn-next { background: var(--brown-medium); color: white; }
+        .btn-prev { background: #d7ccc8; color: var(--brown-dark); }
+        .btn-finish { background: #2e7d32; color: white; }
+        
+        .search-section { margin-top: 40px; padding: 20px; background: #efebe9; border-radius: 10px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; background: white; border-radius: 8px; overflow: hidden; display: none;}
+        th { background: var(--butter-accent); padding: 12px; text-align: left; }
+        td { padding: 12px; border-bottom: 1px solid #ddd; }
+
+        /* Estilo para o botão de deletar */
+        .btn-del { background-color: #c62828; color: white; padding: 8px 12px; border-radius: 4px; font-size: 13px; border: none; cursor: pointer; }
+        .btn-del:hover { background-color: #b71c1c; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header><h1>☕ Cafeteria Java & Coffee</h1></header>
+
+    <div class="step-indicator">
+        <div id="ind1" class="active-line">1. Seu Pedido</div>
+        <div id="ind2">2. Identificação</div>
+    </div>
+
+    <div class="card">
+        <form id="multiStepForm">
+            <div class="step active" id="step1">
+                <h2>O que você vai desejar hoje?</h2>
+                <label>Descrição do Pedido:</label>
+                <input type="text" id="descricao" placeholder="Ex: Café Latte e Bolo" required>
+                
+                <div style="display: flex; gap: 15px;">
+                    <div style="flex: 1;">
+                        <label>Preço Total (R$):</label>
+                        <input type="number" step="0.01" id="valorTotal" required>
+                    </div>
+                    <div style="flex: 1;">
+                        <label>Data:</label>
+                        <input type="date" id="dataPedido" required>
+                    </div>
+                </div>
+                <div class="btn-container">
+                    <button type="button" class="btn-next" onclick="nextStep(2)">Próximo: Identificação →</button>
+                </div>
+            </div>
+
+            <div class="step" id="step2">
+                <h2>Identificação do Cliente</h2>
+                <label>Nome Completo:</label>
+                <input type="text" id="nomeCliente" required>
+                
+                <label>E-mail:</label>
+                <input type="email" id="emailCliente" required>
+
+                <div class="btn-container">
+                    <button type="button" class="btn-prev" onclick="nextStep(1)">← Voltar</button>
+                    <button type="submit" class="btn-finish">FINALIZAR PEDIDO</button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <div class="search-section">
+        <h3>🔍 Consultar por ID do Pedido</h3>
+        <div style="display: flex; gap: 10px;">
+            <input type="number" id="idBusca" placeholder="Digite o ID do pedido...">
+            <button onclick="buscarPedido()" style="background: var(--brown-dark); color: white; width: 120px; cursor: pointer;">BUSCAR</button>
+        </div>
+        <table id="tabelaResultado">
+            <thead>
+                <tr>
+                    <th>Item</th>
+                    <th>Valor</th>
+                    <th>Cliente</th>
+                    <th>ID Cliente</th>
+                    <th>Ação</th>
+                </tr>
+            </thead>
+            <tbody id="corpoBusca"></tbody>
+        </table>
+    </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
